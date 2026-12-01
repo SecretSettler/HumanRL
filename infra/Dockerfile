@@ -1,4 +1,4 @@
-FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6 AS build
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
 
 # Both build tools ship telemetry enabled by default. `pnpm build` is
 # `turbo run build`, so the build stage would report to Vercel without this.
@@ -21,7 +21,7 @@ RUN pnpm deploy --legacy --prod --filter @intenttrace/db /out/migrate \
  && pnpm deploy --legacy --prod --filter @intenttrace/api /out/api \
  && pnpm deploy --legacy --prod --filter @intenttrace/worker /out/worker
 
-FROM node:24.21.0-bookworm-slim@sha256:0e0ff40c39bc087845bfb27465a0df4ea419520094bc35842ff83dd8cbe6f9b6
+FROM node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
 
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
